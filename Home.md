@@ -18,7 +18,7 @@ Interface method call
 | `kotonoha-annotations` | Annotations shared across all modules. |
 | `kotonoha-resourcebundle-generator-processor` | Compile-time annotation processor. Generates `.properties` files from annotated interfaces. |
 | `kotonoha-message` | Core module. Provides the reflection-based proxy that builds `TranslatableComponent` from interface calls. |
-| `kotonoha-message-extra-miniplaceholders` | Optional. Integrates [[MiniPlaceholders](https://github.com/MiniPlaceholders/MiniPlaceholders)](https://github.com/MiniPlaceholders/MiniPlaceholders). |
+| `kotonoha-message-extra-miniplaceholders` | Optional. Integrates [MiniPlaceholders](https://github.com/MiniPlaceholders/MiniPlaceholders). |
 | `kotonoha-translator` | Registers translations from annotated interfaces into Adventure's `TranslationStore`. |
 
 ## Requirements
