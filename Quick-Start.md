@@ -34,7 +34,8 @@ ExampleMessages messages = KotonohaMessage.createProxy(ExampleMessages.class, Fo
 ### 3. Use it
  
 ```java
-player.sendMessage(messages.welcomeMessage(player.displayName()));
+Component message = messages.welcomeMessage(player.displayName());
+player.sendMessage(message);
 ```
  
 ## MiniMessage
@@ -67,7 +68,8 @@ ExampleMessages messages = KotonohaMessage.createProxy(ExampleMessages.class, Fo
 ### 3. Use it
  
 ```java
-player.sendMessage(messages.welcomeMessage(player.displayName()));
+Component message = messages.welcomeMessage(player.displayName());
+player.sendMessage(message);
 ```
  
 ## What Happens at Send Time
