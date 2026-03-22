@@ -109,8 +109,8 @@ public interface ExampleMessages {
  
     @Key("example.status")
     @Message(locale = Locales.EN_US, content = "Online: <server_online>, Hello <player_name>!")
-    @WithPlaceholders(PlaceholderScope.AUDIENCE_GLOBAL)
-    Component status();
+    @WithPlaceholders(PlaceholderScope.GLOBAL)
+    Component status(@Name("player_name") Component playerName);
 }
 ```
  
@@ -127,3 +127,24 @@ ExampleMessages messages = KotonohaMessage.createProxy(ExampleMessages.class, co
 ```
  
 If MiniPlaceholders is not loaded at runtime, `@WithPlaceholders` is silently ignored.
+ 
+### Resolving Audience Placeholders with `@Target`
+ 
+`PlaceholderScope.AUDIENCE` and `AUDIENCE_GLOBAL` resolve placeholders relative to a specific audience (e.g. the player receiving the message). To provide that audience, pass it as a method parameter and annotate it with `@Target`.
+ 
+```java
+public interface ExampleMessages {
+ 
+    @Key("example.welcome")
+    @Message(locale = Locales.EN_US, content = "Welcome! Your ping: <miniplaceholders_player_ping>")
+    @WithPlaceholders(PlaceholderScope.AUDIENCE_GLOBAL)
+    Component welcome(@Target Player player);
+}
+```
+ 
+```java
+player.sendMessage(messages.welcome(player));
+```
+ 
+`@Target` is required here because `Player` is a subtype of `Pointered`, not `Pointered` itself. Without it, the parameter is treated as a regular translation argument instead of the audience context for MiniPlaceholders.
+ 
