@@ -25,7 +25,3 @@ Interface method call
 
 - Java 21+
 - Adventure 4.26.1+
-
-## License
-
-[MIT](https://github.com/NamiUni/kotonoha/blob/main/LICENSE)
