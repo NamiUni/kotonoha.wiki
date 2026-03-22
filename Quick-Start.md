@@ -4,7 +4,6 @@ Two format styles are supported. Choose one based on your use case.
 | --- | --- | --- |
 | Argument syntax | `{0}`, `{1}` | `<player_name>` |
 | Argument naming | Positional (index) | Named (`@Name`) |
-| Adventure style | Traditional | Modern |
  
 ## MessageFormat
  
