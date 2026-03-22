@@ -1,15 +1,11 @@
 ## Requirements
  
-| Requirement | Version |
-| --- | --- |
-| Java | 21+ |
-| Adventure | 4.26.1+ |
+- Java 21+
+- Adventure 4.26.1+
  
----
+## Dependencies
  
-## Adding the Dependency
- 
-It is recommended to use the BOM to manage versions consistently.
+Pick the modules you need. The BOM manages versions consistently.
  
 ### Gradle (Kotlin DSL)
  
@@ -17,14 +13,16 @@ It is recommended to use the BOM to manage versions consistently.
 dependencies {
     implementation(platform("io.github.namiuni:kotonoha-bom:0.2.0"))
  
-    // Core modules (choose what you need)
+    // Proxy usage
     implementation("io.github.namiuni:kotonoha-message")
+ 
+    // Interface-based translation registration
     implementation("io.github.namiuni:kotonoha-translator")
  
     // Optional: MiniPlaceholders integration
     implementation("io.github.namiuni:kotonoha-message-extra-miniplaceholders")
  
-    // Optional: compile-time .properties generator
+    // Optional: compile-time .properties generation
     annotationProcessor("io.github.namiuni:kotonoha-resourcebundle-generator-processor")
 }
 ```
@@ -38,7 +36,6 @@ dependencies {
     implementation "io.github.namiuni:kotonoha-message"
     implementation "io.github.namiuni:kotonoha-translator"
  
-    // Optional
     implementation "io.github.namiuni:kotonoha-message-extra-miniplaceholders"
     annotationProcessor "io.github.namiuni:kotonoha-resourcebundle-generator-processor"
 }
@@ -69,13 +66,11 @@ dependencies {
     <artifactId>kotonoha-translator</artifactId>
   </dependency>
  
-  <!-- Optional: MiniPlaceholders integration -->
+  <!-- Optional -->
   <dependency>
     <groupId>io.github.namiuni</groupId>
     <artifactId>kotonoha-message-extra-miniplaceholders</artifactId>
   </dependency>
- 
-  <!-- Optional: compile-time .properties generator -->
   <dependency>
     <groupId>io.github.namiuni</groupId>
     <artifactId>kotonoha-resourcebundle-generator-processor</artifactId>
@@ -84,23 +79,9 @@ dependencies {
 </dependencies>
 ```
  
----
- 
-## Module Overview
- 
-| Module | Purpose | Required |
-| --- | --- | --- |
-| `kotonoha-annotations` | `@Key`, `@Message`, `@Name` etc. | Transitive via other modules |
-| `kotonoha-message` | Proxy factory (`KotonohaMessage`) | Yes |
-| `kotonoha-translator` | `KotonohaTranslationStore` | Yes |
-| `kotonoha-message-extra-miniplaceholders` | MiniPlaceholders integration | No |
-| `kotonoha-resourcebundle-generator-processor` | Compile-time `.properties` generation | No |
- 
----
- 
 ## Compiler Flag (`-parameters`)
  
-If you use `TagNameResolver.annotationOrParameterNameResolver()` to derive tag names from parameter names at runtime, the class must be compiled with the `-parameters` flag.
+If you use `TagNameResolver.annotationOrParameterNameResolver()` to infer tag names from parameter names, compile with `-parameters`.
  
 ```kotlin
 tasks.compileJava {
