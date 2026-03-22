@@ -1,5 +1,3 @@
-# Kotonoha
-
 Kotonoha is an i18n framework for Java projects built on [Adventure](https://github.com/KyoriPowered/adventure).  
 It lets you define multilingual messages as methods on a plain Java interface, keeping translation logic out of your plugin code.
 
