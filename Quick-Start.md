@@ -1,20 +1,16 @@
-Two format styles are supported. Choose one based on your use case.
+This page shows the most common setup: messages defined directly in the interface, registered via `kotonoha-translator`, and sent using a proxy from `kotonoha-message`.
+ 
+Two format styles are available. Choose one.
  
 | | MessageFormat | MiniMessage |
 | --- | --- | --- |
-| Argument syntax | `{0}`, `{1}` | `<player_name>` |
-| Argument naming | Positional (index) | Named (`@Name`) |
+| Argument syntax | `{0}`, `{1}` (positional) | `<player_name>` (named) |
  
 ## MessageFormat
  
-### 1. Define the message interface
+### 1. Define the interface
  
 ```java
-import io.github.namiuni.kotonoha.annotations.Key;
-import io.github.namiuni.kotonoha.annotations.Locales;
-import io.github.namiuni.kotonoha.annotations.Message;
-import net.kyori.adventure.text.Component;
- 
 public interface ExampleMessages {
  
     @Key("example.welcome")
@@ -24,54 +20,28 @@ public interface ExampleMessages {
 }
 ```
  
-- `@Key` — the translation key passed to `TranslatableComponent`.
-- `@Message` — the localized string for each locale. Multiple `@Message` annotations on the same method register different locales.
-- `{0}` — positional placeholder. Maps to the first method argument.
- 
-### 2. Register the translation store
+### 2. Register translations and create the proxy
  
 ```java
-import io.github.namiuni.kotonoha.translator.KotonohaTranslationStore;
-import net.kyori.adventure.key.Key;
-import net.kyori.adventure.translation.GlobalTranslator;
-import java.text.MessageFormat;
- 
 Key name = Key.key("your_plugin", "messages");
 KotonohaTranslationStore<MessageFormat> store = KotonohaTranslationStore.messageFormat(name);
 store.registerInterface(ExampleMessages.class);
- 
 GlobalTranslator.translator().addSource(store);
-```
- 
-`registerInterface` scans the interface for `@Key` and `@Message` annotations and registers each localized string into the store.
- 
-### 3. Create the proxy
- 
-```java
-import io.github.namiuni.kotonoha.translatable.message.KotonohaMessage;
-import io.github.namiuni.kotonoha.translatable.message.configuration.FormatTypes;
  
 ExampleMessages messages = KotonohaMessage.createProxy(ExampleMessages.class, FormatTypes.MESSAGE_FORMAT);
 ```
  
-### 4. Use it
+### 3. Use it
  
 ```java
-Component result = messages.welcomeMessage(player.displayName());
-player.sendMessage(result); // Rendered per-viewer locale by Adventure at send time
+player.sendMessage(messages.welcomeMessage(player.displayName()));
 ```
  
 ## MiniMessage
  
-### 1. Define the message interface
+### 1. Define the interface
  
 ```java
-import io.github.namiuni.kotonoha.annotations.Key;
-import io.github.namiuni.kotonoha.annotations.Locales;
-import io.github.namiuni.kotonoha.annotations.Message;
-import io.github.namiuni.kotonoha.annotations.Name;
-import net.kyori.adventure.text.Component;
- 
 public interface ExampleMessages {
  
     @Key("example.welcome")
@@ -81,59 +51,28 @@ public interface ExampleMessages {
 }
 ```
  
-- `@Name` — maps the parameter to a named tag in the MiniMessage string.
-- MiniMessage formatting tags (e.g. `<red>`, `<bold>`) can be used freely in `content`.
+`@Name` maps the parameter to the corresponding tag in the message string.
  
-### 2. Register the translation store
+### 2. Register translations and create the proxy
  
 ```java
-import io.github.namiuni.kotonoha.translator.KotonohaTranslationStore;
-import net.kyori.adventure.key.Key;
-import net.kyori.adventure.translation.GlobalTranslator;
- 
 Key name = Key.key("your_plugin", "messages");
 KotonohaTranslationStore<String> store = KotonohaTranslationStore.miniMessage(name);
 store.registerInterface(ExampleMessages.class);
- 
 GlobalTranslator.translator().addSource(store);
-```
- 
-A custom `MiniMessage` instance can be passed if you need strict mode or custom tags:
- 
-```java
-MiniMessage miniMessage = MiniMessage.builder().strict(true).build();
-KotonohaTranslationStore<String> store = KotonohaTranslationStore.miniMessage(name, miniMessage);
-```
- 
-### 3. Create the proxy
- 
-```java
-import io.github.namiuni.kotonoha.translatable.message.KotonohaMessage;
-import io.github.namiuni.kotonoha.translatable.message.configuration.FormatTypes;
  
 ExampleMessages messages = KotonohaMessage.createProxy(ExampleMessages.class, FormatTypes.MINI_MESSAGE);
 ```
  
-### 4. Use it
+### 3. Use it
  
 ```java
-Component result = messages.welcomeMessage(player.displayName());
-player.sendMessage(result);
-```
-
-## What Happens Internally
- 
-```
-messages.welcomeMessage(player.displayName())
-  │
-  ├─ @Key("example.welcome")  →  TranslatableComponent key
-  ├─ player.displayName()     →  TranslationArgument (adapted by policy)
-  │
-  └─ Component.translatable("example.welcome", adaptedArgs)
-       │
-       └─ Adventure renders at send time using the viewer's locale
-            via GlobalTranslator → KotonohaTranslationStore
+player.sendMessage(messages.welcomeMessage(player.displayName()));
 ```
  
-The proxy never performs translation itself. It only constructs a `TranslatableComponent`. Adventure resolves the actual locale and renders the final text at the point the component is sent to a viewer.
+## What Happens at Send Time
+ 
+The proxy itself does not perform translation. Calling `messages.welcomeMessage(...)` returns a `TranslatableComponent`. Adventure resolves the viewer's locale and renders the final text when the component is sent.
+ 
+For other usage patterns (managing messages in `.properties` files, generating `.properties` at build time, etc.), see [Recipes](Recipes).
  
