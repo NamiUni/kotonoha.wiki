@@ -20,8 +20,3 @@ Interface method call
 | `kotonoha-message` | Core module. Provides the reflection-based proxy that builds `TranslatableComponent` from interface calls. |
 | `kotonoha-message-extra-miniplaceholders` | Optional. Integrates [MiniPlaceholders](https://github.com/MiniPlaceholders/MiniPlaceholders). |
 | `kotonoha-translator` | Registers translations from annotated interfaces into Adventure's `TranslationStore`. |
-
-## Requirements
-
-- Java 21+
-- Adventure 4.26.1+
